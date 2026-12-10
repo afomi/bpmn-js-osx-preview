@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+  <title>BPMN Preview for macOS</title>
+  <meta
+    name="description"
+    content="See BPMN 2.0 diagrams in Finder: press the space bar on a .bpmn file to preview it with Quick Look. Local, sandboxed, free and open source.">
+  <meta
+    property="og:title"
+    content="BPMN Preview for macOS">
+  <meta
+    property="og:description"
+    content="Press the space bar on a .bpmn file in Finder and see the diagram.">
+  <meta
+    property="og:image"
+    content="https://afomi.github.io/bpmn-js-osx-preview/screenshot.png">
+  <style>
+    :root {
+      --ink: #1d1d1f;
+      --muted: #5c5c66;
+      --line: #e3e3e8;
+      --paper: #ffffff;
+      --wash: #f5f5f7;
+      --accent: #0a62c9;
+      --accent-ink: #ffffff;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f2f2f5;
+        --muted: #a6a6b0;
+        --line: #34343a;
+        --paper: #161618;
+        --wash: #1f1f22;
+        --accent: #4c9bff;
+        --accent-ink: #0b0b0c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+    a { color: var(--accent); }
+    header.hero { padding: 4.5rem 0 2.5rem; text-align: center; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.2rem; color: var(--muted); max-width: 38rem; margin: 0 auto 1.75rem; }
+    kbd {
+      font: inherit;
+      font-size: 0.9em;
+      padding: 0.05em 0.45em;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 0.35em;
+      background: var(--wash);
+      white-space: nowrap;
+    }
+    .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .fine { font-size: 0.9rem; color: var(--muted); margin-top: 0.9rem; }
+    figure { margin: 1rem 0 3.5rem; }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.8rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 1.2rem 3rem rgb(0 0 0 / 0.12);
+    }
+    section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.6rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
+    h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .card { background: var(--wash); border-radius: 0.8rem; padding: 1.25rem 1.4rem; }
+    .card p { margin: 0 0 0.6rem; color: var(--muted); }
+    .card p:last-child { margin-bottom: 0; }
+    ol.steps { padding-left: 1.3rem; }
+    ol.steps li { margin-bottom: 0.5rem; }
+    blockquote { margin: 0 0 0.6rem; padding-left: 0.9rem; border-left: 3px solid var(--line); color: var(--muted); }
+    footer { padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>See BPMN diagrams in Finder</h1>
+      <p>
+        Select a <code>.bpmn</code> file and press the <kbd>space bar</kbd>.
+        BPMN Preview draws the diagram right in Quick Look, the way you already preview PDFs and images.
+      </p>
+      <div class="actions">
+        <a
+          class="button primary"
+          href="https://github.com/afomi/bpmn-js-osx-preview/releases/latest">Download for Mac</a>
+        <a
+          class="button"
+          href="https://github.com/afomi/bpmn-js-osx-preview">Source on GitHub</a>
+      </div>
+      <p class="fine">
+        Free and open source (MIT).
+        macOS 12 or later, Apple silicon and Intel.
+        Signed and notarized by Apple.
+      </p>
+    </header>
+
+    <figure>
+      <img
+        src="screenshot.png"
+        width="1600"
+        height="1111"
+        alt="A BPMN process diagram open in the BPMN Preview app, with zoom controls and the bpmn.io watermark">
+    </figure>
+
+    <section aria-labelledby="what">
+      <h2 id="what">A small tool that does one thing</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Quick Look</h3>
+          <p>Press the space bar on any <code>.bpmn</code> file in Finder to see the process, not the XML.</p>
+        </div>
+        <div class="card">
+          <h3>A simple viewer</h3>
+          <p>Open a diagram in the BPMN Preview app to zoom in, zoom out or fit it to the window.</p>
+          <p>It sits alongside your modeler as an alternate viewer, so double-clicking still opens the editor you use.</p>
+        </div>
+        <div class="card">
+          <h3>Stays on your Mac</h3>
+          <p>Diagrams are drawn locally and nothing is uploaded.</p>
+          <p>The app and its extension are sandboxed and read only the file you open.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <ol class="steps">
+        <li>Download <code>BPMN-Preview</code> from the <a href="https://github.com/afomi/bpmn-js-osx-preview/releases/latest">latest release</a> and unzip it.</li>
+        <li>Drag <strong>BPMN Preview</strong> into your Applications folder.</li>
+        <li>Open it once, so macOS turns on the Quick Look preview.</li>
+        <li>In Finder, select a <code>.bpmn</code> file and press the <kbd>space bar</kbd>.</li>
+      </ol>
+      <p>
+        Prefer to build it yourself?
+        The <a href="https://github.com/afomi/bpmn-js-osx-preview#build-and-install">README</a> has the steps.
+      </p>
+    </section>
+
+    <section aria-labelledby="built-on">
+      <h2 id="built-on">Built on bpmn-js</h2>
+      <p>
+        BPMN Preview is a thin macOS wrapper around <a href="https://bpmn.io/toolkit/bpmn-js/">bpmn-js</a>, the open source BPMN 2.0 toolkit from Camunda and the bpmn.io project.
+        The renderer is unmodified, watermark included.
+        To go further with BPMN, start here:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://camunda.com/download/modeler/">Camunda Modeler</a></h3>
+          <p>A free desktop app for drawing and editing BPMN, DMN and forms.</p>
+          <p>It works well next to BPMN Preview: edit in the Modeler, glance in Finder.</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/bpmn-io/bpmn-js-examples">bpmn-js examples</a></h3>
+          <p>Small, runnable projects showing how to embed a BPMN viewer or modeler in your own web app.</p>
+        </div>
+        <div class="card">
+          <h3><a href="https://demo.bpmn.io/">demo.bpmn.io</a></h3>
+          <p>Draw a BPMN diagram in your browser, then download the <code>.bpmn</code> file to preview here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="touchpoints">
+      <h2 id="touchpoints">Model services with your team</h2>
+      <div class="card">
+        <h3><a href="https://touchpoints.app/">Touchpoints</a></h3>
+        <blockquote>Draw BPMN process diagrams to map your service flows.</blockquote>
+        <p>
+          Touchpoints uses BPMN to show how work gets done across a service.
+          Model end-to-end processes, attach forms, and collect feedback from the people the service is for.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      BPMN Preview is MIT licensed.
+      bpmn-js is distributed under its own license; see <a href="https://github.com/afomi/bpmn-js-osx-preview/blob/main/LICENSE.bpmn-js">LICENSE.bpmn-js</a>.
+      Camunda and bpmn.io are not affiliated with this project.
+    </p>
+  </footer>
+</body>
+</html>
