@@ -8,7 +8,7 @@
     "assets": "node scripts/prepare-assets.mjs",
     "build": "npm run assets && python3 scripts/generate-project.py && xcodebuild -quiet -project BPMNPreview.xcodeproj -scheme BPMNPreview -configuration Debug -derivedDataPath build CODE_SIGN_IDENTITY=- build",
     "test": "npm run assets && node --test tests/viewer.test.mjs",
-    "test:native": "bash scripts/test-native.sh"
+    "test:native": "npm run assets && bash scripts/test-native.sh"
   },
   "engines": {
     "node": ">=22"
