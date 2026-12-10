@@ -5,3 +5,4 @@ BPMNPreview.xcodeproj/
 .DS_Store
 *.xcuserstate
 Configuration/*-Info.plist
+dist/

@@ -60,6 +60,14 @@ The native checks create the view controller directly, so they don't cover Finde
 
 CI runs both test commands and a full build on every push to `main` and every pull request.
 
+## Release
+
+`scripts/release.sh` builds a universal Release, signs it with a Developer ID certificate, notarizes and staples it, and writes `dist/BPMN-Preview-<version>.zip`.
+It needs a "Developer ID Application" certificate in your keychain and a notarytool profile, made once with `xcrun notarytool store-credentials bpmn-preview-notary --team-id <your team ID>`.
+Set `TEAM_ID` if you aren't on team `J7BG69RNMA`, and `SKIP_NOTARIZE=1` to build and check the signature without notarizing.
+Each stage checks its result, and the script prints the zip's SHA-256 only when every check has passed.
+Run [docs/FINDER-CHECK.md](docs/FINDER-CHECK.md) before publishing a release.
+
 ## How it fits together
 
 - `Resources/Viewer/`: the viewer page. `npm run assets` copies bpmn-js into `vendor/` (gitignored) from the pinned npm package.
