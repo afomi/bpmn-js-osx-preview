@@ -162,10 +162,6 @@
     .card p { margin: 0 0 0.75rem; color: var(--muted); line-height: 1.6; }
     .card p:last-child { margin-bottom: 0; }
 
-    ol.steps { padding-left: 1.4rem; margin: 0 0 1.5rem; }
-    ol.steps li { margin-bottom: 0.65rem; padding-left: 0.25rem; }
-    ol.steps li::marker { color: var(--muted); font-weight: 600; }
-
     blockquote {
       margin: 0 0 0.9rem;
       padding-left: 1rem;
@@ -210,6 +206,9 @@
         Built for macOS 12 or later, on Apple silicon and Intel Macs.
         Tested so far on macOS 27.
         Signed and checked by Apple.
+      </p>
+      <p class="fine">
+        After you move it to Applications, open it once to turn on the preview in Finder.
       </p>
     </header>
 
@@ -256,26 +255,11 @@
       </div>
     </section>
 
-    <section aria-labelledby="install">
-      <h2 id="install">Install</h2>
-      <ol class="steps">
-        <li>Download <code>BPMN-Preview</code> from the <a href="https://github.com/afomi/bpmn-js-osx-preview/releases/latest">latest release</a> and unzip it.</li>
-        <li>Drag <strong>BPMN Preview</strong> into your Applications folder.</li>
-        <li>Open it once. This turns on the preview in Finder.</li>
-        <li>In Finder, select a <code>.bpmn</code> file and press the <kbd>space bar</kbd>.</li>
-      </ol>
-      <p>
-        Want to build it yourself?
-        The <a href="https://github.com/afomi/bpmn-js-osx-preview#build-and-install">README</a> shows you how.
-      </p>
-    </section>
-
     <section aria-labelledby="built-on">
       <h2 id="built-on">Built on bpmn-js</h2>
       <p>
         BPMN Preview is a small Mac app built around <a href="https://bpmn.io/toolkit/bpmn-js/">bpmn-js</a>.
         bpmn-js is free, open source software from Camunda and the bpmn.io project.
-        We don't change how it draws diagrams, and we keep its bpmn.io logo.
       </p>
       <p>Ready to do more with BPMN? Start here:</p>
       <div class="grid">
