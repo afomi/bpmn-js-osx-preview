@@ -25,7 +25,7 @@ open "/Applications/BPMN Preview.app"
 Opening the app once registers it with macOS, which enables the Quick Look preview.
 BPMN Preview registers as an alternate viewer, so it doesn't take over `.bpmn` files from a BPMN editor you already use.
 If no other app opens `.bpmn` files, double-clicking may open BPMN Preview; to choose it yourself, use Get Info › "Open with" › BPMN Preview › "Change All…".
-Try it on `Examples/hello.bpmn`.
+Try it on `examples/hello.bpmn`.
 
 ## What it shows
 

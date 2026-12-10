@@ -7,7 +7,7 @@ import { chromium } from 'playwright-core';
 
 let browser;
 let page;
-const sample = await readFile(new URL('../Examples/hello.bpmn', import.meta.url), 'utf8');
+const sample = await readFile(new URL('../examples/hello.bpmn', import.meta.url), 'utf8');
 const externalRequests = [];
 
 before(async () => {

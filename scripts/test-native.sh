@@ -15,4 +15,4 @@ PLIST
 xcrun swiftc -swift-version 5 -module-cache-path build/ModuleCache.noindex \
   Sources/Shared/DiagramViewController.swift Sources/Preview/PreviewViewController.swift \
   tests/NativeSmoke.swift -o "$app/Contents/MacOS/NativeSmoke"
-"$app/Contents/MacOS/NativeSmoke" "$PWD/Examples/hello.bpmn" "$@"
+"$app/Contents/MacOS/NativeSmoke" "$PWD/examples/hello.bpmn" "$@"
