@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate a small Xcode project using only Python's standard library."""
+"""Generate a small Xcode project using only Python's standard library.
+
+This script is the only source for BPMNPreview.xcodeproj and Configuration/*-Info.plist.
+Both are rewritten on every build and are gitignored, so change Info.plist keys here.
+The entitlements in Configuration/*.entitlements are written by hand and tracked.
+"""
 import hashlib
 import json
 from pathlib import Path
