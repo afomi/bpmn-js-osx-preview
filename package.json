@@ -1,0 +1,22 @@
+{
+  "name": "bpmn-js-osx-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local BPMN viewer and Finder Quick Look extension for macOS",
+  "license": "MIT",
+  "scripts": {
+    "assets": "node scripts/prepare-assets.mjs",
+    "build": "npm run assets && python3 scripts/generate-project.py && xcodebuild -quiet -project BPMNPreview.xcodeproj -scheme BPMNPreview -configuration Debug -derivedDataPath build CODE_SIGN_IDENTITY=- build",
+    "test": "npm run assets && node --test tests/viewer.test.mjs",
+    "test:native": "bash scripts/test-native.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bpmn-js": "18.33.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

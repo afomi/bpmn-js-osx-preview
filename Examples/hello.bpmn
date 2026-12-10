@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_Hello" targetNamespace="https://github.com/afomi/bpmn-js-osx-preview">
+  <bpmn:process id="Process_Hello" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Open a file"/>
+    <bpmn:task id="View" name="View BPMN diagram"/>
+    <bpmn:endEvent id="End" name="Done"/>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="View"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="View" targetRef="End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Hello">
+    <bpmndi:BPMNPlane id="Plane_Hello" bpmnElement="Process_Hello">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="160" y="140" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="View_di" bpmnElement="View">
+        <dc:Bounds x="260" y="118" width="140" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="464" y="140" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="196" y="158"/><di:waypoint x="260" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="400" y="158"/><di:waypoint x="464" y="158"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

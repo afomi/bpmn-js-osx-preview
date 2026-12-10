@@ -1,0 +1,6 @@
+node_modules/
+build/
+Resources/Viewer/vendor/
+BPMNPreview.xcodeproj/
+.DS_Store
+*.xcuserstate
