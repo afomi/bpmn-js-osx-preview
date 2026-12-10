@@ -8,7 +8,8 @@ Select a `.bpmn` file in Finder and press the space bar to preview it with Quick
 Diagrams are drawn by [bpmn-js](https://bpmn.io/toolkit/bpmn-js/), entirely on your Mac.
 Nothing is uploaded: the app and its Quick Look extension are sandboxed and read only the file you open.
 
-This project is source-build only for now: there is no signed download yet.
+Download the signed, notarized app from the [latest release](https://github.com/afomi/bpmn-js-osx-preview/releases/latest), or read more on the [project page](https://afomi.github.io/bpmn-js-osx-preview/).
+To build it yourself, read on.
 
 ## Build and install
 
