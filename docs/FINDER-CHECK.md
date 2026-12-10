@@ -8,14 +8,15 @@ Record each run under Results.
 ## Before you start
 
 - A Mac you can install apps on. Note its macOS version (Apple menu › About This Mac) and the Xcode version.
-- A fresh build: `npm ci && npm run build`.
+- The app to check. Before a release, use the signed download: run `scripts/release.sh`, then unzip `dist/BPMN-Preview-<version>.zip` (or the zip from the release page) and install that copy in step 1.
+  After a change during development, a Debug build is enough: `npm ci && npm run build`.
 - No earlier copy registered: quit BPMN Preview, delete any copy in `/Applications`, and remove old builds you have opened (another checkout's `build/` folder counts).
 - For step 4, another app that opens `.bpmn` files, such as [Camunda Modeler](https://camunda.com/download/modeler/).
 - Time: about 10 minutes.
 
 ## Steps
 
-1. Install: `cp -R "build/Build/Products/Debug/BPMN Preview.app" /Applications/`, then open it from `/Applications` → an empty BPMN Preview window or an Open dialog appears.
+1. Install: drag the unzipped `BPMN Preview.app` into `/Applications` (or, for a Debug build, `cp -R "build/Build/Products/Debug/BPMN Preview.app" /Applications/`), then open it from `/Applications` → an empty BPMN Preview window or an Open dialog appears.
 2. Space bar: in Finder, select `examples/hello.bpmn` and press the space bar → the Quick Look window draws the diagram, with the bpmn.io watermark in its lower right corner.
 3. Double-click `examples/hello.bpmn` → it opens in BPMN Preview, or in your current default app for `.bpmn` (see step 4). If macOS says there is no application set, write that down: it is a finding, not a failure of this step.
 4. With another BPMN app installed and opened once, copy the example to a new file: `cp examples/hello.bpmn ~/Desktop/coexist.bpmn`.

@@ -2,6 +2,7 @@
 """Generate a small Xcode project using only Python's standard library.
 
 This script is the only source for BPMNPreview.xcodeproj and Configuration/*-Info.plist.
+The version comes from package.json, so the app, its extension and the release zip agree.
 Both are rewritten on every build and are gitignored, so change Info.plist keys here.
 The entitlements in Configuration/*.entitlements are written by hand and tracked.
 """
@@ -12,6 +13,7 @@ import plistlib
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT / 'BPMNPreview.xcodeproj'
+VERSION = json.loads((ROOT / 'package.json').read_text())['version']
 objects = {}
 
 
@@ -50,28 +52,29 @@ shared = file('Sources/Shared/DiagramViewController.swift', 'sourcecode.swift')
 app_source = file('Sources/App/AppDelegate.swift', 'sourcecode.swift')
 preview_source = file('Sources/Preview/PreviewViewController.swift', 'sourcecode.swift')
 viewer = file('Resources/Viewer', 'folder')
+license_file = file('LICENSE', 'text')
 app_product = obj('app-product', 'PBXFileReference', path='BPMN Preview.app', sourceTree='BUILT_PRODUCTS_DIR',
                   explicitFileType='wrapper.application')
 extension_product = obj('extension-product', 'PBXFileReference', path='BPMNQuickLook.appex', sourceTree='BUILT_PRODUCTS_DIR',
                         explicitFileType='wrapper.app-extension')
 products = obj('products', 'PBXGroup', name='Products', sourceTree='<group>', children=[app_product, extension_product])
-group = obj('main-group', 'PBXGroup', sourceTree='<group>', children=[shared, app_source, preview_source, viewer, products])
+group = obj('main-group', 'PBXGroup', sourceTree='<group>', children=[shared, app_source, preview_source, viewer, license_file, products])
 
 base = dict(SDKROOT='macosx', MACOSX_DEPLOYMENT_TARGET='12.0', SWIFT_VERSION='5.0',
             CLANG_ENABLE_MODULES='YES', CODE_SIGN_STYLE='Automatic', CODE_SIGN_IDENTITY='-',
             ENABLE_HARDENED_RUNTIME='YES', COMBINE_HIDPI_IMAGES='YES',
-            CURRENT_PROJECT_VERSION='1', MARKETING_VERSION='0.1.0')
+            CURRENT_PROJECT_VERSION=VERSION, MARKETING_VERSION=VERSION)
 
 
-def target(key, name, sources, product, product_type, settings, extra_phases=None, dependencies=None):
+def target(key, name, sources, product, product_type, settings, extra_phases=None, dependencies=None, extra_resources=()):
     source_files = [obj(f'{key}-source-{ref}', 'PBXBuildFile', fileRef=ref) for ref in sources]
-    resources = obj(f'{key}-viewer', 'PBXBuildFile', fileRef=viewer)
+    resources = [obj(f'{key}-resource-{ref}', 'PBXBuildFile', fileRef=ref) for ref in [viewer, *extra_resources]]
     phases = [obj(f'{key}-sources', 'PBXSourcesBuildPhase', buildActionMask=2147483647,
                   files=source_files, runOnlyForDeploymentPostprocessing=0),
               obj(f'{key}-frameworks', 'PBXFrameworksBuildPhase', buildActionMask=2147483647,
                   files=[], runOnlyForDeploymentPostprocessing=0),
               obj(f'{key}-resources', 'PBXResourcesBuildPhase', buildActionMask=2147483647,
-                  files=[resources], runOnlyForDeploymentPostprocessing=0)]
+                  files=resources, runOnlyForDeploymentPostprocessing=0)]
     return obj(key, 'PBXNativeTarget', name=name, productName=name, productReference=product,
                productType=product_type, buildConfigurationList=configs(key, dict(base, **settings)),
                buildPhases=phases + (extra_phases or []), buildRules=[], dependencies=dependencies or [])
@@ -99,7 +102,7 @@ app = target('app', 'BPMNPreview', [shared, app_source], app_product,
                  INFOPLIST_FILE='Configuration/App-Info.plist',
                  CODE_SIGN_ENTITLEMENTS='Configuration/App.entitlements',
                  LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/../Frameworks'),
-             [embed_phase], [dependency])
+             [embed_phase], [dependency], extra_resources=[license_file])
 project_id = obj('project', 'PBXProject', buildConfigurationList=configs('project', {}),
                  compatibilityVersion='Xcode 14.0', developmentRegion='en', knownRegions=['en', 'Base'],
                  mainGroup=group, productRefGroup=products, projectDirPath='', projectRoot='',
@@ -148,4 +151,4 @@ preview_info = dict(common_info, CFBundlePackageType='XPC!', NSExtension=dict(
 for filename, data in [('App-Info.plist', app_info), ('Preview-Info.plist', preview_info)]:
     with (ROOT / 'Configuration' / filename).open('wb') as output:
         plistlib.dump(data, output, sort_keys=False)
-print('Generated BPMNPreview.xcodeproj and Info.plist files.')
+print(f'Generated BPMNPreview.xcodeproj and Info.plist files for version {VERSION}.')

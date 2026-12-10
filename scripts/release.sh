@@ -8,10 +8,11 @@
 # Settings (environment):
 #   TEAM_ID         Apple developer team (default: J7BG69RNMA)
 #   NOTARY_PROFILE  notarytool keychain profile (default: bpmn-preview-notary)
-#   SKIP_NOTARIZE=1 build, sign and check only; the zip is not for distribution
+#   SKIP_NOTARIZE=1 build, sign and check only; writes build/release/BPMN-Preview-<version>-unnotarized.zip
 #
 # Every stage checks its result rather than trusting an exit code, and the script
 # ends by printing the zip path and its SHA-256 only if every check passed.
+# Zips are made in build/release/stage and reach dist/ only after the last check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -21,8 +22,9 @@ version="$(node -p 'require("./package.json").version')"
 products="build/release/Build/Products/Release"
 app="$products/BPMN Preview.app"
 appex="$app/Contents/PlugIns/BPMNQuickLook.appex"
-dist="dist"
-zip="$dist/BPMN-Preview-$version.zip"
+stage="build/release/stage"
+staged="$stage/BPMN-Preview-$version.zip"
+zip="dist/BPMN-Preview-$version.zip"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 pass() { echo "PASS: $*"; }
@@ -49,6 +51,16 @@ for binary in "$app/Contents/MacOS/BPMN Preview" "$appex/Contents/MacOS/BPMNQuic
   [[ "$archs" == *arm64* && "$archs" == *x86_64* ]] || fail "$binary is not universal (has: $archs)"
 done
 pass "universal build (arm64 and x86_64)"
+for bundle in "$app" "$appex"; do
+  for key in CFBundleShortVersionString CFBundleVersion; do
+    found="$(/usr/libexec/PlistBuddy -c "Print :$key" "$bundle/Contents/Info.plist")"
+    [[ "$found" == "$version" ]] || fail "$bundle has $key $found, but package.json says $version"
+  done
+done
+pass "app and extension report version $version"
+cmp -s LICENSE "$app/Contents/Resources/LICENSE" || fail "the app does not carry the project LICENSE"
+[[ -f "$app/Contents/Resources/Viewer/vendor/LICENSE.bpmn-js" ]] || fail "the app does not carry the bpmn-js license"
+pass "app carries the project and bpmn-js licenses"
 
 # Check the signatures.
 codesign --verify --deep --strict "$app" || fail "signature does not verify"
@@ -64,17 +76,18 @@ for bundle in "$app" "$appex"; do
 done
 pass "app and extension signed with Developer ID, timestamped, hardened and sandboxed"
 
-mkdir -p "$dist"
-rm -f "$zip"
+rm -rf "$stage"
+mkdir -p "$stage"
 if [[ "${SKIP_NOTARIZE:-}" == 1 ]]; then
-  ditto -c -k --keepParent "$app" "$zip"
-  echo "Not notarized (SKIP_NOTARIZE=1): $zip is for local checks only."
+  check="build/release/BPMN-Preview-$version-unnotarized.zip"
+  ditto -c -k --keepParent "$app" "$check"
+  echo "Not notarized (SKIP_NOTARIZE=1): $check is for local checks only."
   exit 0
 fi
 
 # Notarize. notarytool can exit 0 with a status of Invalid, so read the status itself.
-ditto -c -k --keepParent "$app" "$zip"
-result="$(xcrun notarytool submit "$zip" --keychain-profile "$profile" --wait --output-format json)"
+ditto -c -k --keepParent "$app" "$staged"
+result="$(xcrun notarytool submit "$staged" --keychain-profile "$profile" --wait --output-format json)"
 status="$(node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).status' <<<"$result")"
 submission="$(node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).id' <<<"$result")"
 if [[ "$status" != Accepted ]]; then
@@ -88,9 +101,17 @@ xcrun stapler staple "$app"
 xcrun stapler validate "$app" >/dev/null || fail "ticket is not stapled"
 assessment="$(spctl -a -vv -t exec "$app" 2>&1)" || fail "Gatekeeper rejects the app: $assessment"
 grep -q "source=Notarized Developer ID" <<<"$assessment" || fail "Gatekeeper does not accept the app as notarized"
-rm -f "$zip"
-ditto -c -k --keepParent "$app" "$zip"
 pass "stapled and accepted by Gatekeeper"
 
+# Zip the stapled app, unpack it as a download would arrive, and check that copy.
+ditto -c -k --keepParent "$app" "$staged"
+unpacked="$stage/unpacked"
+ditto -x -k "$staged" "$unpacked"
+codesign --verify --deep --strict "$unpacked/BPMN Preview.app" || fail "the zipped app's signature does not verify"
+xcrun stapler validate "$unpacked/BPMN Preview.app" >/dev/null || fail "the zipped app lost its ticket"
+pass "zipped app verifies and keeps its ticket"
+
+mkdir -p dist
+mv -f "$staged" "$zip"
 echo "Release: $zip"
 shasum -a 256 "$zip"
