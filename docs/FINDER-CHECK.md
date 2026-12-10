@@ -16,15 +16,17 @@ Record each run under Results.
 ## Steps
 
 1. Install: `cp -R "build/Build/Products/Debug/BPMN Preview.app" /Applications/`, then open it from `/Applications` → an empty BPMN Preview window or an Open dialog appears.
-2. Space bar: in Finder, select `Examples/hello.bpmn` and press the space bar → the Quick Look window draws the diagram, with the bpmn.io watermark in its lower right corner.
-3. Double-click `Examples/hello.bpmn` → it opens in BPMN Preview, or in your current default app for `.bpmn` (see step 4). If macOS says there is no application set, write that down: it is a finding, not a failure of this step.
-4. With another BPMN app installed:
-   - Double-click a `.bpmn` file → the other app still opens it, because BPMN Preview registers only as an alternate viewer.
+2. Space bar: in Finder, select `examples/hello.bpmn` and press the space bar → the Quick Look window draws the diagram, with the bpmn.io watermark in its lower right corner.
+3. Double-click `examples/hello.bpmn` → it opens in BPMN Preview, or in your current default app for `.bpmn` (see step 4). If macOS says there is no application set, write that down: it is a finding, not a failure of this step.
+4. With another BPMN app installed and opened once, copy the example to a new file: `cp examples/hello.bpmn ~/Desktop/coexist.bpmn`.
+   Use the copy, because macOS can remember the app that opened `hello.bpmn` in step 3.
+   - Double-click `coexist.bpmn` → the other app opens it, because BPMN Preview registers only as an alternate viewer.
    - Press the space bar on the same file → BPMN Preview's Quick Look preview still appears.
    - Right-click › Open With → BPMN Preview is listed.
-5. Bad files: press the space bar on each of these, made with a text editor → each shows a readable message, not a blank window:
-   - a `.bpmn` file containing only `<definitions/>` (no BPMN DI)
-   - a `.bpmn` file saved as UTF-16
+5. Bad files: make two files from the example, then press the space bar on each → each shows a readable message, not a blank window:
+   - Missing layout: `sed '/<bpmndi:BPMNDiagram/,/<\/bpmndi:BPMNDiagram>/d' examples/hello.bpmn > ~/Desktop/no-di.bpmn`.
+     This is valid BPMN with its `BPMNDiagram` element removed, the same fixture the browser test uses.
+   - UTF-16: `iconv -f UTF-8 -t UTF-16 examples/hello.bpmn > ~/Desktop/utf16.bpmn`.
 6. Restart the Mac, then repeat step 2 → the preview still works.
 
 ## If something looks wrong
@@ -41,3 +43,4 @@ Steps 1–6 pass on the newest macOS you support, and the result is recorded bel
 | Date | macOS | Xcode | Other BPMN app | Steps passed | Notes |
 |---|---|---|---|---|---|
 | 2026-12-09 | 27.2.1 | 27.2 | none | 2, 3 (partly) | Not a fresh install: run from `build/`, registered by hand with `lsregister`. Space bar and double-click worked after the network entitlement was added. Steps 1 and 4–6 not yet run. |
+| 2026-12-09 | 27.2.1 | 27.2 | Camunda Modeler 5.54.0 (Homebrew) | 1–5 | Fresh install into `/Applications` after unregistering the `build/` copy. Step 3: BPMN Preview opened `hello.bpmn`, as the only app for `.bpmn` then. Step 4: a fresh copy opened in Camunda Modeler, while `hello.bpmn` stayed bound to BPMN Preview from step 3, so step 4 now uses a copy. Step 6 (restart) skipped by choice: survival across a restart is untested. |
