@@ -1,9 +1,16 @@
 name: CI
 
 on:
+  # The landing page deploys through pages.yml; changing only the page doesn't rebuild the app.
   push:
     branches: [main]
+    paths-ignore:
+      - site/**
+      - .github/workflows/pages.yml
   pull_request:
+    paths-ignore:
+      - site/**
+      - .github/workflows/pages.yml
 
 permissions:
   contents: read
