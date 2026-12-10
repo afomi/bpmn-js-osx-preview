@@ -109,6 +109,7 @@ unpacked="$stage/unpacked"
 ditto -x -k "$staged" "$unpacked"
 codesign --verify --deep --strict "$unpacked/BPMN Preview.app" || fail "the zipped app's signature does not verify"
 xcrun stapler validate "$unpacked/BPMN Preview.app" >/dev/null || fail "the zipped app lost its ticket"
+rm -rf "$unpacked"  # a leftover copy would register with Launch Services alongside the installed app
 pass "zipped app verifies and keeps its ticket"
 
 mkdir -p dist
