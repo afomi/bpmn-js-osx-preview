@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Headless Chrome is preinstalled on GitHub's macOS runners; set CHROME_PATH to use another Chromium.
+      - name: Browser tests
+        run: npm test
+
+      - name: Native Quick Look controller checks
+        run: npm run test:native
+
+      - name: Build the app and Quick Look extension
+        run: npm run build
+
+      - name: Check the build output
+        run: |
+          app="build/Build/Products/Debug/BPMN Preview.app"
+          test -x "$app/Contents/MacOS/BPMN Preview"
+          test -d "$app/Contents/PlugIns/BPMNQuickLook.appex"
+          for bundle in "$app" "$app/Contents/PlugIns/BPMNQuickLook.appex"; do
+            codesign -d --entitlements - "$bundle" 2>&1 | grep -q com.apple.security.network.client
+          done
+          echo "Built $app with its Quick Look extension and entitlements"
