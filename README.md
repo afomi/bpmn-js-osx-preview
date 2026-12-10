@@ -78,6 +78,7 @@ Run [docs/FINDER-CHECK.md](docs/FINDER-CHECK.md) before publishing a release.
 - `Sources/Shared/`: the WebKit view both of them use.
 - `scripts/generate-project.py`: the only source for the Xcode project and both Info.plist files. It rewrites them on every build and they are gitignored, so change bundle settings, file types and Quick Look settings there.
 - `Configuration/*.entitlements`: the sandbox entitlements, written by hand.
+- `Resources/Icon/`: the app icon, a BPMN exclusive gateway. Edit `AppIcon.svg`, then run `npm run icon` to rebuild the tracked `AppIcon.icns` (needs Chrome).
 
 ## License
 

@@ -61,6 +61,7 @@ pass "app and extension report version $version"
 cmp -s LICENSE "$app/Contents/Resources/LICENSE" || fail "the app does not carry the project LICENSE"
 [[ -f "$app/Contents/Resources/Viewer/vendor/LICENSE.bpmn-js" ]] || fail "the app does not carry the bpmn-js license"
 pass "app carries the project and bpmn-js licenses"
+cmp -s Resources/Icon/AppIcon.icns "$app/Contents/Resources/AppIcon.icns" || fail "the app does not carry its icon"
 
 # Check the signatures.
 codesign --verify --deep --strict "$app" || fail "signature does not verify"

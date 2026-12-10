@@ -53,12 +53,13 @@ app_source = file('Sources/App/AppDelegate.swift', 'sourcecode.swift')
 preview_source = file('Sources/Preview/PreviewViewController.swift', 'sourcecode.swift')
 viewer = file('Resources/Viewer', 'folder')
 license_file = file('LICENSE', 'text')
+app_icon = file('Resources/Icon/AppIcon.icns', 'image.icns')
 app_product = obj('app-product', 'PBXFileReference', path='BPMN Preview.app', sourceTree='BUILT_PRODUCTS_DIR',
                   explicitFileType='wrapper.application')
 extension_product = obj('extension-product', 'PBXFileReference', path='BPMNQuickLook.appex', sourceTree='BUILT_PRODUCTS_DIR',
                         explicitFileType='wrapper.app-extension')
 products = obj('products', 'PBXGroup', name='Products', sourceTree='<group>', children=[app_product, extension_product])
-group = obj('main-group', 'PBXGroup', sourceTree='<group>', children=[shared, app_source, preview_source, viewer, license_file, products])
+group = obj('main-group', 'PBXGroup', sourceTree='<group>', children=[shared, app_source, preview_source, viewer, license_file, app_icon, products])
 
 base = dict(SDKROOT='macosx', MACOSX_DEPLOYMENT_TARGET='12.0', SWIFT_VERSION='5.0',
             CLANG_ENABLE_MODULES='YES', CODE_SIGN_STYLE='Automatic', CODE_SIGN_IDENTITY='-',
@@ -102,7 +103,7 @@ app = target('app', 'BPMNPreview', [shared, app_source], app_product,
                  INFOPLIST_FILE='Configuration/App-Info.plist',
                  CODE_SIGN_ENTITLEMENTS='Configuration/App.entitlements',
                  LD_RUNPATH_SEARCH_PATHS='$(inherited) @executable_path/../Frameworks'),
-             [embed_phase], [dependency], extra_resources=[license_file])
+             [embed_phase], [dependency], extra_resources=[license_file, app_icon])
 project_id = obj('project', 'PBXProject', buildConfigurationList=configs('project', {}),
                  compatibilityVersion='Xcode 14.0', developmentRegion='en', knownRegions=['en', 'Base'],
                  mainGroup=group, productRefGroup=products, projectDirPath='', projectRoot='',
@@ -137,7 +138,7 @@ common_info = dict(CFBundleDevelopmentRegion='en', CFBundleVersion='$(CURRENT_PR
                    LSMinimumSystemVersion='$(MACOSX_DEPLOYMENT_TARGET)',
                    NSHumanReadableCopyright='Copyright © 2026 Ryan Wold. MIT license; bpmn-js has its own license.')
 content_type = 'com.afomi.bpmn-js-osx-preview.bpmn'
-app_info = dict(common_info, CFBundlePackageType='APPL', NSPrincipalClass='NSApplication',
+app_info = dict(common_info, CFBundlePackageType='APPL', NSPrincipalClass='NSApplication', CFBundleIconFile='AppIcon',
                 NSHighResolutionCapable=True, NSSupportsAutomaticGraphicsSwitching=True,
                 CFBundleDocumentTypes=[dict(CFBundleTypeName='BPMN 2.0 Diagram', CFBundleTypeRole='Viewer',
                                            LSHandlerRank='Alternate', LSItemContentTypes=[content_type])],
