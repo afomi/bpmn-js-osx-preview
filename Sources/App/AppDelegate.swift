@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var windows: [NSWindowController] = []
     private var smokeTest = false
+    // The empty window shown when the app starts without a file; the first file opened takes it over.
+    private weak var emptyViewer: DiagramViewController?
 
     static func main() {
         let application = NSApplication.shared
@@ -22,7 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             openFile(URL(fileURLWithPath: arguments[position + 1]))
             return
         }
-        if windows.isEmpty { showWindow() }
+        if windows.isEmpty { emptyViewer = showWindow() }
         NSApp.activate(ignoringOtherApps: true)
     }
 
@@ -32,7 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !flag { showWindow() }
+        if !flag { emptyViewer = showWindow() }
         return true
     }
 
@@ -61,7 +63,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openFile(_ url: URL) {
-        let viewer = showWindow()
+        let viewer: DiagramViewController
+        if let empty = emptyViewer, empty.view.window?.isVisible == true {
+            viewer = empty
+        } else {
+            viewer = showWindow()
+        }
+        emptyViewer = nil
         viewer.view.window?.title = url.lastPathComponent
         viewer.view.window?.representedURL = url
         viewer.loadDiagram(at: url) { [weak self] error in
