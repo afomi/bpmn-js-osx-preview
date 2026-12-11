@@ -62,6 +62,7 @@ cmp -s LICENSE "$app/Contents/Resources/LICENSE" || fail "the app does not carry
 [[ -f "$app/Contents/Resources/Viewer/vendor/LICENSE.bpmn-js" ]] || fail "the app does not carry the bpmn-js license"
 pass "app carries the project and bpmn-js licenses"
 cmp -s Resources/Icon/AppIcon.icns "$app/Contents/Resources/AppIcon.icns" || fail "the app does not carry its icon"
+pass "app carries its icon"
 
 # Check the signatures.
 codesign --verify --deep --strict "$app" || fail "signature does not verify"
@@ -82,6 +83,7 @@ mkdir -p "$stage"
 if [[ "${SKIP_NOTARIZE:-}" == 1 ]]; then
   check="build/release/BPMN-Preview-$version-unnotarized.zip"
   ditto -c -k --keepParent "$app" "$check"
+  [[ -s "$check" ]] || fail "did not write $check"
   echo "Not notarized (SKIP_NOTARIZE=1): $check is for local checks only."
   exit 0
 fi
