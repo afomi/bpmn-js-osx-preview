@@ -59,7 +59,7 @@ CHROME_PATH="/Applications/Chromium.app/Contents/MacOS/Chromium" npm test
 The native checks create the view controller directly, so they don't cover Finder, extension registration or the sandboxed Quick Look host.
 [docs/FINDER-CHECK.md](docs/FINDER-CHECK.md) is the hands-on check for those.
 
-CI runs both test commands and a full build on every push to `main` and every pull request.
+CI runs both test commands and a full build on every push to `main` and every pull request that changes more than the docs or the landing page.
 
 ## Release
 
